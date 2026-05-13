@@ -18,14 +18,21 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // ─── ROUTES ───────────────────────────────────────────────────────────────────
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/packages', require('./routes/packages'));
+app.use('/api/auth',      require('./routes/auth'));
+app.use('/api/packages',  require('./routes/packages'));
 app.use('/api/inquiries', require('./routes/inquiries'));
-app.use('/api', require('./routes/content')); // gallery, testimonials, settings, page content
+app.use('/api',           require('./routes/content'));  // gallery, testimonials, settings, pages
+
+// ─── SEO ROUTES (sitemap + robots) ───────────────────────────────────────────
+app.use('/', require('./routes/seo'));  // /sitemap.xml  /robots.txt
 
 // ─── HEALTH CHECK ─────────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: 'Wanderlust Travels API is running', timestamp: new Date().toISOString() });
+  res.json({
+    success: true,
+    message: 'A1 Tour Travels API is running',
+    timestamp: new Date().toISOString()
+  });
 });
 
 // ─── 404 ─────────────────────────────────────────────────────────────────────
@@ -41,6 +48,8 @@ app.use((err, req, res, next) => {
 
 // ─── START ───────────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log(`\n🚀 Wanderlust Travels API running on http://localhost:${PORT}`);
-  console.log(`📋 Health: http://localhost:${PORT}/api/health\n`);
+  console.log(`\n🚀 A1 Tour Travels API running on http://localhost:${PORT}`);
+  console.log(`📋 Health:   http://localhost:${PORT}/api/health`);
+  console.log(`🗺  Sitemap:  http://localhost:${PORT}/sitemap.xml`);
+  console.log(`🤖 Robots:   http://localhost:${PORT}/robots.txt\n`);
 });

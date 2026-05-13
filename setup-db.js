@@ -160,7 +160,16 @@ async function setup() {
     ['address', 'Jaipur, Rajasthan 302001'],
     ['whatsapp', '+919876543210'],
     ['meta_title', 'A1 Tour Travels - Best Tour Packages'],
-    ['meta_description', 'Explore India and the world with A1 Tour Travels.'],
+    ['meta_description', 'Explore India and the world with A1 Tour Travels. Best tour packages, honeymoon, family and group tours.'],
+    ['meta_keywords', 'tour packages, travel agency, rajasthan tour, kerala tour, bali tour, kashmir tour, honeymoon packages, group tours'],
+    ['og_image', 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80'],
+    ['og_title', 'A1 Tour Travels - Best Tour Packages'],
+    ['og_description', 'Explore India and the world with A1 Tour Travels. Best domestic and international tour packages at unbeatable prices.'],
+    ['robots', 'index, follow'],
+    ['twitter_handle', '@a1tourtravels'],
+    ['google_analytics', ''],
+    ['fb_pixel', ''],
+    ['google_verification', ''],
   ];
   for (const [k, v] of settings) {
     await conn.execute(
